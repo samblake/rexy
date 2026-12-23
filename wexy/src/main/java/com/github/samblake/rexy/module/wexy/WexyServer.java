@@ -6,7 +6,6 @@ import com.github.samblake.rexy.http.RexyHandler;
 import com.github.samblake.rexy.http.RexyServer;
 import com.github.samblake.rexy.module.RexyModule;
 import com.github.samblake.rexy.module.wexy.actions.index.IndexAction;
-import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -47,14 +46,6 @@ public class WexyServer extends RexyServer {
 		return handlebars;
 	}
 
-	@SuppressFBWarnings(
-			value = {
-					"NP_LOAD_OF_KNOWN_NULL_VALUE",
-					"RCN_REDUNDANT_NULLCHECK_OF_NONNULL_VALUE",
-					"RCN_REDUNDANT_NULLCHECK_OF_NULL_VALUE"
-			},
-			justification = "Seems to be a false positive - https://github.com/spotbugs/spotbugs/issues/1338"
-	)
 	@Override
 	public Response serve(IHTTPSession session) {
 		String url = session.getUri(); // TODO remove with base URL

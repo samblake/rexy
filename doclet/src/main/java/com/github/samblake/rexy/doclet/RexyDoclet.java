@@ -11,8 +11,9 @@ import com.github.samblake.rexy.doclet.visitor.ConfigVisitor;
 import com.github.samblake.rexy.doclet.visitor.ModuleVisitor;
 import com.github.samblake.rexy.doclet.visitor.PackageVisitor;
 import com.github.samblake.rexy.doclet.visitor.RequestMatcherVisitor;
-import com.mitchellbosecke.pebble.PebbleEngine;
-import com.mitchellbosecke.pebble.template.PebbleTemplate;
+import io.pebbletemplates.pebble.PebbleEngine;
+import io.pebbletemplates.pebble.attributes.methodaccess.AllowlistMethodAccessValidator;
+import io.pebbletemplates.pebble.template.PebbleTemplate;
 import jdk.javadoc.doclet.Doclet;
 import jdk.javadoc.doclet.DocletEnvironment;
 import jdk.javadoc.doclet.Reporter;
@@ -180,7 +181,12 @@ public class RexyDoclet implements Doclet {
 
     private void writeTemplate(File outputFile, Map<String, Object> context) throws IOException {
         try (Writer writer = new OutputStreamWriter(new FileOutputStream(outputFile), UTF_8)) {
-            PebbleEngine engine = new PebbleEngine.Builder().build();
+            PebbleEngine engine = new PebbleEngine.Builder()
+                    .methodAccessValidator(AllowlistMethodAccessValidator.builder()
+                            .allowDefaults()
+                            .allowTypes(Section.class)
+                            .build())
+                    .build();
             PebbleTemplate compiledTemplate = engine.getTemplate("template/index.peb");
             compiledTemplate.evaluate(writer, context);
         }

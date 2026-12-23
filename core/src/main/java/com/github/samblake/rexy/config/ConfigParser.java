@@ -3,7 +3,6 @@ package com.github.samblake.rexy.config;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.samblake.rexy.config.model.Api;
 import com.github.samblake.rexy.config.model.Config;
-import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -50,14 +49,6 @@ public class ConfigParser {
 		return new ApiConfig(config, importedApis);
 	}
 	
-	@SuppressFBWarnings(
-			value = {
-					"NP_LOAD_OF_KNOWN_NULL_VALUE",
-					"RCN_REDUNDANT_NULLCHECK_OF_NONNULL_VALUE",
-					"RCN_REDUNDANT_NULLCHECK_OF_NULL_VALUE"
-			},
-			justification = "Seems to be a false positive - https://github.com/spotbugs/spotbugs/issues/1338"
-	)
 	private <T> T parse(Class<T> jacksonClass, String path) throws ConfigException {
 		logger.info("Reading " + jacksonClass.getSimpleName() + " from " + path);
 		try {

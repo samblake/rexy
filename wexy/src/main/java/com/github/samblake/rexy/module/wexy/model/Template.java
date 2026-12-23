@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
-public class Template {
+public final class Template {
 	
 	private final com.github.jknack.handlebars.Template template;
 	private final Map<String, Object> model;
